@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #101010;
+  --color-brand-red: #e31b23;
+  --color-brand-grey: #252525;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: #252525;
+  font-family: Inter, Arial, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-condensed {
+  font-family: Oswald, Impact, sans-serif;
+}
