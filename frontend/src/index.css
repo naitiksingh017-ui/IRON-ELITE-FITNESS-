@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff6b00;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF6B00] px-6 py-3 font-semibold text-black transition-all duration-200 hover:bg-[#ff8533] hover:shadow-glow active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-[#181818] px-6 py-3 font-semibold text-white transition-all duration-200 hover:border-[#FF6B00] hover:text-[#FF6B00] active:scale-[0.98];
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-zinc-800/90 bg-[#181818] transition-all duration-300;
+  }
+
+  .input-dark {
+    @apply w-full rounded-lg border border-zinc-800 bg-[#0e0e0e] px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00];
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-extrabold uppercase tracking-wide text-white sm:text-5xl;
+  }
+}
