@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { resolveDemoGetResponse } from '../data/demoCatalog';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
@@ -18,8 +19,31 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // If a static host (e.g. GitHub Pages without VITE_API_URL) returns HTML instead of JSON
+    if (
+      response.config?.method === 'get' &&
+      typeof response.data === 'string' &&
+      response.data.includes('<!doctype html')
+    ) {
+      const demo = resolveDemoGetResponse(response.config.url || '');
+      if (demo) return { ...response, data: demo };
+    }
+    return response;
+  },
   (error) => {
+    const isStaticHost =
+      !import.meta.env.VITE_API_URL &&
+      typeof window !== 'undefined' &&
+      window.location.hostname.endsWith('github.io');
+
+    if (isStaticHost && error.config?.method === 'get') {
+      const demo = resolveDemoGetResponse(error.config.url || '');
+      if (demo) {
+        return Promise.resolve({ data: demo, status: 200, config: error.config });
+      }
+    }
+
     if (error.response?.status === 401) {
       const currentPath = window.location.pathname;
       if (currentPath !== '/login' && currentPath !== '/register') {
